@@ -2,6 +2,7 @@ const links = [
   { href: '#countdown', label: 'Countdown' },
   { href: '#panic', label: 'Panic' },
   { href: '#plan', label: 'Game plan' },
+  { href: '#focus', label: 'Focus' },
   { href: '#revision', label: 'Revision' },
   { href: '#verdict', label: 'Am I cooked?' },
 ]

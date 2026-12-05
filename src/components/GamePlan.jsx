@@ -52,8 +52,7 @@ const MESSAGES = {
   ready: 'Everything is revised. Eat something and get some sleep.',
 }
 
-export default function GamePlan({ exam, chapters, panic, hoursPerChapter }) {
-  const [coachN, setCoachN] = useState(0)
+export default function GamePlan({ exam, chapters, panic, hoursPerChapter, onStartFocus }) {  const [coachN, setCoachN] = useState(0)
   const [snackN, setSnackN] = useState(0)
 
   const hoursLeft = getHoursLeft(exam.date)
@@ -101,6 +100,12 @@ export default function GamePlan({ exam, chapters, panic, hoursPerChapter }) {
           One {blockMin}-minute block, then a 5-minute break.
           {panic >= 8 && ' Take two minutes of slow breathing and some water first.'}
         </p>
+        <button
+  onClick={() => onStartFocus(blockMin)}
+  className="mt-4 rounded-xl bg-accent px-5 py-2 font-bold text-page"
+>
+  Start focusing
+</button>
       </div>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">

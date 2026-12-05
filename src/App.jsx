@@ -1,9 +1,11 @@
 import useLocalStorage from './hooks/useLocalStorage'
+import usePomodoro from './hooks/usePomodoro'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Countdown from './components/CountDown'
 import PanicMeter from './components/PanicMeter'
 import GamePlan from './components/GamePlan'
+import Pomodoro from './components/Pomodoro'
 import Checklist from './components/Checklist'
 import CookedScore from './components/CookedScore'
 import Reveal from './components/Reveal'
@@ -18,6 +20,12 @@ export default function App() {
   const [exam, setExam] = useLocalStorage('exam', { name: '', date: '' })
   const [chapters, setChapters] = useLocalStorage('chapters', [])
   const [hoursPerChapter, setHoursPerChapter] = useLocalStorage('hoursPerChapter', 1.5)
+  const timer = usePomodoro()
+
+  const startFocus = (min) => {
+    timer.startFocus(min)
+    document.getElementById('focus')?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   return (
     <div id="top" data-theme={theme} data-panic={panicLevel(panic)} className="theme min-h-screen">
@@ -52,7 +60,14 @@ export default function App() {
               chapters={chapters}
               panic={panic}
               hoursPerChapter={hoursPerChapter}
+              onStartFocus={startFocus}
             />
+          </Reveal>
+        </section>
+
+        <section id="focus">
+          <Reveal>
+            <Pomodoro timer={timer} />
           </Reveal>
         </section>
 
