@@ -19,17 +19,17 @@ section { scroll-margin-top: 5rem; } /* so the sticky navbar doesn't cover headi
 }
 
 /* LIGHT */
-[data-theme="light"][data-panic="calm"]  { --bg:#fdf3e3; --fg:#4a2f1b; --card:#fffaf0; --line:#e8d5b5; --accent:#c2410c; }
-[data-theme="light"][data-panic="tense"] { --bg:#f3d9a4; --fg:#3b1f0f; --card:#fbe9c3; --line:#dcb97a; --accent:#b45309; }
-[data-theme="light"][data-panic="storm"] { --bg:#c9ccd8; --fg:#1f2233; --card:#dfe1ea; --line:#a3a8bd; --accent:#b91c1c; }
+[data-theme="light"][data-panic="calm"]  { --bg:#cfe3f5; --fg:#0b2038; --card:#e3effa; --line:#9dbad6; --accent:#075985; }
+[data-theme="light"][data-panic="tense"] { --bg:#f6dc9b; --fg:#2e2108; --card:#fbe9bd; --line:#d9b968; --accent:#92400e; }
+[data-theme="light"][data-panic="storm"] { --bg:#f3b8c2; --fg:#340a14; --card:#e193a1; --line:#8e515c; --accent:#b90034; }
 
 /* DARK */
-[data-theme="dark"][data-panic="calm"]  { --bg:#2a1f17; --fg:#f6e7d0; --card:#37291f; --line:#4f3b2c; --accent:#fb923c; }
-[data-theme="dark"][data-panic="tense"] { --bg:#33210f; --fg:#f8dfb5; --card:#412b17; --line:#5e4024; --accent:#fbbf24; }
-[data-theme="dark"][data-panic="storm"] { --bg:#14172b; --fg:#e8eaf6; --card:#1e2340; --line:#303659; --accent:#f87171; }
+[data-theme="dark"][data-panic="calm"]  { --bg:#0b1220; --fg:#e6edf7; --card:#121c30; --line:#223253; --accent:#38bdf8; }
+[data-theme="dark"][data-panic="tense"] { --bg:#16140f; --fg:#f5efdc; --card:#211e15; --line:#3d3724; --accent:#fbbf24; }
+[data-theme="dark"][data-panic="storm"] { --bg:#1a0e14; --fg:#fbe8ec; --card:#27151d; --line:#4a2634; --accent:#f11c3c; }
 
 /* Shake only the content, not the navbar */
-[data-panic="storm"] main { animation: shake 0.6s infinite; }
+[data-panic="storm"] main { animation: shake 0.4s ease-in-out 3; }
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-2px); }
