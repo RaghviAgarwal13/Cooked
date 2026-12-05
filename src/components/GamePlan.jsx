@@ -63,7 +63,7 @@ export default function GamePlan({ exam, chapters, panic, hoursPerChapter }) {
     return (
       <div>
         <h2 className="text-2xl font-bold">Game plan</h2>
-        <div className="mt-4 rounded-2xl border border-line bg-card p-6">{MESSAGES[v.status]}</div>
+        <div className="mt-4 card p-6">{MESSAGES[v.status]}</div>
       </div>
     )
   }
@@ -94,7 +94,7 @@ export default function GamePlan({ exam, chapters, panic, hoursPerChapter }) {
     <div>
       <h2 className="text-2xl font-bold">Game plan</h2>
 
-      <div className="mt-4 rounded-2xl border border-line bg-card p-6">
+      <div className="mt-4 card p-6">
         <p className="text-sm font-bold uppercase tracking-wide text-accent">Next move</p>
         <p className="mt-2 text-2xl font-bold">{next.title}</p>
         <p className="mt-1">
@@ -104,7 +104,7 @@ export default function GamePlan({ exam, chapters, panic, hoursPerChapter }) {
       </div>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-line bg-card p-6">
+        <div className="card p-6">
           <p className="text-sm font-bold uppercase tracking-wide text-accent">Coach</p>
           <p key={coachN} className="pop mt-2 min-h-20 text-lg">{coach}</p>
           <button onClick={() => setCoachN(coachN + 1)} className="mt-3 text-sm underline hover:text-accent">
@@ -112,7 +112,7 @@ export default function GamePlan({ exam, chapters, panic, hoursPerChapter }) {
           </button>
         </div>
 
-        <div className="rounded-2xl border border-line bg-card p-6">
+        <div className="card p-6">
           <p className="text-sm font-bold uppercase tracking-wide text-accent">Snack</p>
           <div key={snackN} className="pop mt-2 min-h-20">
             <p className="text-2xl font-bold">{snackName}</p>
@@ -124,7 +124,7 @@ export default function GamePlan({ exam, chapters, panic, hoursPerChapter }) {
         </div>
       </div>
 
-      <div className="mt-4 rounded-2xl border border-line bg-card p-6">
+      <div className="mt-4 card p-6">
         <p className="text-sm font-bold uppercase tracking-wide text-accent">Sleep check</p>
         {studyHoursBeforeBed > 0 && (
           <p className="mt-2 text-lg">

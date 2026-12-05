@@ -39,7 +39,7 @@ export default function Checklist({ chapters, setChapters }) {
         </button>
       </form>
 
-      <div className="mt-6 rounded-2xl border border-line bg-card p-6">
+      <div className="mt-6 card p-6">
         <div className="h-3 w-full overflow-hidden rounded-full bg-line">
           <div
             className="h-full rounded-full bg-accent transition-all duration-500"

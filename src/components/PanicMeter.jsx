@@ -32,7 +32,7 @@ export default function PanicMeter({ panic, setPanic, exam, chapters, hoursPerCh
     <div>
       <h2 className="text-2xl font-bold">Panic meter</h2>
 
-      <div className="mt-4 rounded-2xl border border-line bg-card p-6">
+      <div className="mt-4 card p-6">
         <div className="flex items-center justify-between">
           <span className="text-5xl">{FACES[panic - 1]}</span>
           <span className="text-4xl font-bold text-accent">{panic}/10</span>

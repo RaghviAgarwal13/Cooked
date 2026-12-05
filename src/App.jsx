@@ -1,11 +1,12 @@
 import useLocalStorage from './hooks/useLocalStorage'
 import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import Countdown from './components/Countdown'
 import PanicMeter from './components/PanicMeter'
-import Countdown from './components/CountDown'
+import GamePlan from './components/GamePlan'
 import Checklist from './components/Checklist'
 import CookedScore from './components/CookedScore'
-import Hero from './components/Hero'
-import GamePlan from './components/GamePlan'
+import Reveal from './components/Reveal'
 
 const panicLevel = (p) => (p <= 3 ? 'calm' : p <= 7 ? 'tense' : 'storm')
 const systemTheme = () =>
@@ -20,40 +21,58 @@ export default function App() {
 
   return (
     <div id="top" data-theme={theme} data-panic={panicLevel(panic)} className="theme min-h-screen">
+      <div className="glow" aria-hidden="true" />
       <Navbar theme={theme} setTheme={setTheme} />
 
       <main className="mx-auto max-w-4xl space-y-16 px-4 py-10">
         <Hero exam={exam} chapters={chapters} panic={panic} />
+
         <section id="countdown">
-          <Countdown exam={exam} setExam={setExam} />
+          <Reveal>
+            <Countdown exam={exam} setExam={setExam} />
+          </Reveal>
         </section>
 
-       <section id="panic">
-       <PanicMeter
-          panic={panic}
-          setPanic={setPanic}
-          exam={exam}
-          chapters={chapters}
-          hoursPerChapter={hoursPerChapter}
-        />
-         </section>
+        <section id="panic">
+          <Reveal>
+            <PanicMeter
+              panic={panic}
+              setPanic={setPanic}
+              exam={exam}
+              chapters={chapters}
+              hoursPerChapter={hoursPerChapter}
+            />
+          </Reveal>
+        </section>
+
         <section id="plan">
-              <GamePlan exam={exam} chapters={chapters} panic={panic} hoursPerChapter={hoursPerChapter} />
-         </section>
+          <Reveal>
+            <GamePlan
+              exam={exam}
+              chapters={chapters}
+              panic={panic}
+              hoursPerChapter={hoursPerChapter}
+            />
+          </Reveal>
+        </section>
 
         <section id="revision">
-           <Checklist chapters={chapters} setChapters={setChapters} />
+          <Reveal>
+            <Checklist chapters={chapters} setChapters={setChapters} />
+          </Reveal>
         </section>
 
         <section id="verdict">
-        <CookedScore
-            exam={exam}
-            chapters={chapters}
-            panic={panic}
-            hoursPerChapter={hoursPerChapter}
-            setHoursPerChapter={setHoursPerChapter}
-         />
-       </section>
+          <Reveal>
+            <CookedScore
+              exam={exam}
+              chapters={chapters}
+              panic={panic}
+              hoursPerChapter={hoursPerChapter}
+              setHoursPerChapter={setHoursPerChapter}
+            />
+          </Reveal>
+        </section>
       </main>
     </div>
   )

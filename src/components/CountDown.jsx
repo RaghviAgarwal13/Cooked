@@ -44,7 +44,7 @@ export default function Countdown({ exam, setExam }) {
         />
       </div>
 
-      <div className="mt-6 rounded-2xl border border-line bg-card p-6">
+      <div className="mt-6 card p-6">
         {ms === null && <p>Set your exam date above to start the countdown.</p>}
 
         {ms !== null && ms <= 0 && (
