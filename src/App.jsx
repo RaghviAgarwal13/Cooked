@@ -28,9 +28,15 @@ export default function App() {
           <Countdown exam={exam} setExam={setExam} />
         </section>
 
-        <section id="panic">
-          <PanicMeter panic={panic} setPanic={setPanic} />
-        </section>
+       <section id="panic">
+       <PanicMeter
+          panic={panic}
+          setPanic={setPanic}
+          exam={exam}
+          chapters={chapters}
+          hoursPerChapter={hoursPerChapter}
+        />
+         </section>
         <section id="plan">
               <GamePlan exam={exam} chapters={chapters} panic={panic} hoursPerChapter={hoursPerChapter} />
          </section>
