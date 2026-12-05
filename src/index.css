@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+
 /* Lets us write bg-page, text-ink, bg-card, border-line, text-accent */
 @theme inline {
   --color-page: var(--bg);
@@ -38,3 +39,8 @@ section { scroll-margin-top: 5rem; } /* so the sticky navbar doesn't cover headi
 @media (prefers-reduced-motion: reduce) {
   [data-panic="storm"] main { animation: none; }
 }
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+.pop { animation: pop 0.3s ease-out; }

@@ -4,6 +4,8 @@ import PanicMeter from './components/PanicMeter'
 import Countdown from './components/CountDown'
 import Checklist from './components/Checklist'
 import CookedScore from './components/CookedScore'
+import Hero from './components/Hero'
+import GamePlan from './components/GamePlan'
 
 const panicLevel = (p) => (p <= 3 ? 'calm' : p <= 7 ? 'tense' : 'storm')
 const systemTheme = () =>
@@ -21,6 +23,7 @@ export default function App() {
       <Navbar theme={theme} setTheme={setTheme} />
 
       <main className="mx-auto max-w-4xl space-y-16 px-4 py-10">
+        <Hero exam={exam} chapters={chapters} panic={panic} />
         <section id="countdown">
           <Countdown exam={exam} setExam={setExam} />
         </section>
@@ -28,6 +31,9 @@ export default function App() {
         <section id="panic">
           <PanicMeter panic={panic} setPanic={setPanic} />
         </section>
+        <section id="plan">
+              <GamePlan exam={exam} chapters={chapters} panic={panic} hoursPerChapter={hoursPerChapter} />
+         </section>
 
         <section id="revision">
            <Checklist chapters={chapters} setChapters={setChapters} />

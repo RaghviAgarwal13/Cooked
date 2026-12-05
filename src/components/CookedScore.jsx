@@ -57,6 +57,14 @@ export default function CookedScore({ exam, chapters, panic, hoursPerChapter, se
             ))}
           </div>
         )}
+        <div className="mt-5 grid grid-cols-4 gap-2">
+        {['Chilled', 'Fine', 'Toasted', 'Cooked'].map((name, i) => (
+    <div key={name} className="text-center text-xs">
+      <div className={`h-3 rounded-full transition-all duration-500 ${i <= v.level ? 'bg-accent' : 'bg-line'}`} />
+      <span className={`mt-1 inline-block ${i === v.level ? 'font-bold' : 'opacity-60'}`}>{name}</span>
+    </div>
+          ))}
+          </div>
       </div>
     </div>
   )
