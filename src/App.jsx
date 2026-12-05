@@ -1,7 +1,7 @@
 import useLocalStorage from './hooks/useLocalStorage'
 import Navbar from './components/Navbar'
 import PanicMeter from './components/PanicMeter'
-import Countdown from './components/Countdown'
+import Countdown from './components/CountDown'
 
 const panicLevel = (p) => (p <= 3 ? 'calm' : p <= 7 ? 'tense' : 'storm')
 const systemTheme = () =>
