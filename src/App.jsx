@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import PanicMeter from './components/PanicMeter'
 import Countdown from './components/CountDown'
 import Checklist from './components/Checklist'
+import CookedScore from './components/CookedScore'
 
 const panicLevel = (p) => (p <= 3 ? 'calm' : p <= 7 ? 'tense' : 'storm')
 const systemTheme = () =>
@@ -13,6 +14,7 @@ export default function App() {
   const [panic, setPanic] = useLocalStorage('panic', 3)
   const [exam, setExam] = useLocalStorage('exam', { name: '', date: '' })
   const [chapters, setChapters] = useLocalStorage('chapters', [])
+  const [hoursPerChapter, setHoursPerChapter] = useLocalStorage('hoursPerChapter', 1.5)
 
   return (
     <div id="top" data-theme={theme} data-panic={panicLevel(panic)} className="theme min-h-screen">
@@ -31,9 +33,15 @@ export default function App() {
            <Checklist chapters={chapters} setChapters={setChapters} />
         </section>
 
-        <section id="verdict" className="min-h-[40vh]">
-          <h2 className="text-2xl font-bold">Am I cooked?</h2>
-        </section>
+        <section id="verdict">
+        <CookedScore
+            exam={exam}
+            chapters={chapters}
+            panic={panic}
+            hoursPerChapter={hoursPerChapter}
+            setHoursPerChapter={setHoursPerChapter}
+         />
+       </section>
       </main>
     </div>
   )
